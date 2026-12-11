@@ -1,1 +1,34 @@
+erDiagram
+    CHAMPIONS ||--o{ BUILDS : "1:N"
+    BUILDS ||--o{ BUILD_ITEMS : "1:N"
+    ITEMS ||--o{ BUILD_ITEMS : "1:N"
 
+    CHAMPIONS {
+        INTEGER champion_id PK
+        VARCHAR name
+        VARCHAR role
+        VARCHAR difficulty
+        VARCHAR damage_type
+    }
+
+    BUILDS {
+        INTEGER build_id PK
+        INTEGER champion_id FK
+        VARCHAR build_name
+        VARCHAR playstyle
+        TEXT description
+    }
+
+    ITEMS {
+        INTEGER item_id PK
+        VARCHAR name
+        INTEGER price
+        VARCHAR item_type
+    }
+
+    BUILD_ITEMS {
+        INTEGER build_id PK, FK
+        INTEGER item_id PK, FK
+        INTEGER item_order
+        INTEGER quantity
+    }
