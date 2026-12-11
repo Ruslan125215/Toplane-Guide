@@ -1,5 +1,3 @@
-# Toplane-Guide
-
 # Toplane Guide – Rico#0332
 
 ## O projektu
